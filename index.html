@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GhostGrid MVP</title>
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">GhostGrid MVP</p>
+          <h1>Ambient Sensor Dashboard</h1>
+        </div>
+
+        <div class="scan-control" aria-label="Scan control panel">
+          <div class="scan-copy">
+            <span class="scan-label">Scan</span>
+            <strong id="scan-state-text">OFF</strong>
+          </div>
+
+          <label class="scan-toggle" for="scan-toggle-input">
+            <span class="scan-toggle__text">OFF</span>
+            <input id="scan-toggle-input" type="checkbox" aria-label="Toggle GhostGrid scan" />
+            <span class="scan-toggle__track">
+              <span class="scan-toggle__thumb"></span>
+            </span>
+            <span class="scan-toggle__text">ON</span>
+          </label>
+        </div>
+      </header>
+
+      <main class="dashboard-grid">
+        <section class="panel hero-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-label">Live Scanner</p>
+              <h2>Central Grid</h2>
+            </div>
+            <span id="permission-badge" class="badge muted">Scan Offline</span>
+          </div>
+
+          <div class="radar-stage">
+            <canvas id="grid-canvas" width="560" height="560" aria-label="GhostGrid radar visualization"></canvas>
+            <div class="radar-overlay">
+              <div>
+                <p>Signal</p>
+                <strong id="signal-readout">0%</strong>
+              </div>
+              <div>
+                <p>Detection</p>
+                <strong id="detection-readout">Idle</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel status-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-label">System Overview</p>
+              <h2>Status Panel</h2>
+            </div>
+          </div>
+
+          <div class="status-list">
+            <article class="status-card">
+              <span>Environment</span>
+              <strong id="environment-value">Silent Room</strong>
+            </article>
+            <article class="status-card">
+              <span>Signal Strength</span>
+              <strong id="signal-strength-value">0%</strong>
+            </article>
+            <article class="status-card">
+              <span>Activity Level</span>
+              <strong id="activity-level-value">Calm</strong>
+            </article>
+            <article class="status-card">
+              <span>Detection State</span>
+              <strong id="detection-state-value">Standby</strong>
+            </article>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-meta">
+              <span>Audio Threshold</span>
+              <strong id="threshold-value">35%</strong>
+            </div>
+            <div class="meter-track">
+              <div id="meter-fill" class="meter-fill"></div>
+            </div>
+            <p class="helper-text">
+              Turn Scan ON to activate the microphone. The modular layout is ready for future vibration, heart rate, fall detection, and temperature sensors.
+            </p>
+          </div>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-label">Detection Timeline</p>
+              <h2>Event Log</h2>
+            </div>
+            <button id="clear-log-button" class="ghost-button">Clear Log</button>
+          </div>
+
+          <ul id="event-log" class="event-log">
+            <li class="event-log__empty">No detections yet. Turn Scan ON and make some noise.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
