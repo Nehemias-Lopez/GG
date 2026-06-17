@@ -3,101 +3,181 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f5f7">
+  <meta name="theme-color" content="#f3f2ed">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="ATELIER">
-  <title>ATELIER — Powered by NEXO</title>
+  <meta name="apple-mobile-web-app-title" content="Nómada">
+  <title>Nómada — Lanza tu tienda</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
   <div class="app-shell">
-    <header class="hero section-card" id="inicio">
-      <p class="eyebrow">Powered by NEXO</p>
-      <h1>ATELIER</h1>
-      <p class="hero-copy">Convierte ideas desordenadas en proyectos claros, tareas y próximas acciones.</p>
-      <div class="hero-actions">
-        <button class="primary-btn" id="newIdeaBtn" type="button">Nueva idea</button>
-        <button class="secondary-btn" id="viewLastPlanBtn" type="button">Ver último plan</button>
-        <button class="secondary-btn" id="homeBlueprintBtn" type="button">Crear blueprint</button>
-      </div>
-      <p class="status-pill" id="captureStatus">Todavía no hay idea capturada.</p>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Nómada, inicio">
+        <span class="brand-mark">N</span>
+        <span>NÓMADA</span>
+      </a>
+      <button class="icon-button" id="resetBtn" type="button" aria-label="Reiniciar proyecto" title="Reiniciar proyecto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"/></svg>
+      </button>
     </header>
 
     <main>
-      <section class="section-card" id="idea">
-        <div class="section-heading">
-          <p class="eyebrow">Capturar Idea</p>
-          <h2>Vacía la mente. NEXO la ordena.</h2>
-        </div>
-        <textarea id="ideaInput" rows="7" placeholder="Ej: Quiero una app para organizar mis beats y saber cuál terminar primero..."></textarea>
-        <div class="button-grid">
-          <button class="primary-btn" id="captureIdeaBtn" type="button">Capturar idea</button>
-          <button class="primary-btn" id="generatePlanBtn" type="button" disabled>Generar plan</button>
-          <button class="secondary-btn" id="ideaBlueprintBtn" type="button">Crear blueprint</button>
-          <button class="danger-btn" id="clearIdeaBtn" type="button">Limpiar</button>
-        </div>
-      </section>
-
-      <section class="section-card" id="plan">
-        <div class="section-heading">
-          <p class="eyebrow">Plan</p>
-          <h2>Tu proyecto claro</h2>
-        </div>
-        <div id="planContent" class="empty-state">Crea un plan para ver tu próxima acción.</div>
-        <div class="button-grid">
-          <button class="secondary-btn" id="copyPlanBtn" type="button">Copiar plan</button>
-          <button class="secondary-btn" id="downloadPlanBtn" type="button">Descargar plan</button>
-          <button class="secondary-btn" id="exportPromptBtn" type="button">Exportar prompt para Codex</button>
-          <button class="danger-btn" id="resetPlanBtn" type="button">Reiniciar</button>
-        </div>
-        <div id="promptOutput" class="prompt-output" hidden></div>
-      </section>
-
-      <section class="section-card" id="tools">
-        <div class="section-heading">
-          <p class="eyebrow">Herramientas</p>
-          <h2>Apoya la ejecución</h2>
-        </div>
-        <div class="input-row">
-          <input id="toolInput" type="text" placeholder="Nueva herramienta">
-          <button class="primary-btn" id="addToolBtn" type="button">Añadir herramienta</button>
-        </div>
-        <div id="toolsList" class="chip-list empty-state">Crea un plan para ver herramientas.</div>
-        <label class="note-label" for="quickNoteInput">Nota rápida</label>
-        <textarea id="quickNoteInput" rows="4" placeholder="Guarda una nota relacionada al plan..."></textarea>
-        <button class="secondary-btn full" id="saveNoteBtn" type="button">Guardar nota</button>
-        <div id="notesList" class="notes-list"></div>
-        <div id="blueprintOutput" class="blueprint-output" hidden></div>
-      </section>
-
-      <section class="section-card" id="progreso">
-        <div class="section-heading">
-          <p class="eyebrow">Progreso</p>
-          <h2>Avance real</h2>
-        </div>
-        <div class="progress-card">
-          <div class="progress-meta">
-            <strong id="progressCount">0 de 0 tareas completadas</strong>
-            <span id="progressPercent">0% de avance</span>
+      <section class="hero" id="inicio">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="pulse"></span> Tu copiloto de lanzamiento</span>
+          <h1>De idea a<br><em>primera venta.</em></h1>
+          <p>Define, publica y valida tu tienda online con un plan claro. Sin ruido. Sin perder semanas.</p>
+          <button class="primary-button hero-button" id="startBtn" type="button">
+            Empezar mi tienda
+            <span aria-hidden="true">↗</span>
+          </button>
+          <div class="trust-row">
+            <div class="avatars" aria-hidden="true"><span>MR</span><span>AL</span><span>+</span></div>
+            <p><strong>Hecho para empezar pequeño</strong><br>y aprender rápido</p>
           </div>
-          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
         </div>
-        <div id="progressTasks" class="task-list empty-state">Crea un plan para ver tareas.</div>
-        <h3>Historial</h3>
-        <div id="historyList" class="history-list empty-state">Tu historial aparecerá aquí cuando guardes planes.</div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit orbit-large"></div>
+          <div class="orbit orbit-small"></div>
+          <div class="product-card product-card-back">
+            <div class="mini-image"></div>
+            <span>Tu producto</span>
+          </div>
+          <div class="product-card product-card-main">
+            <span class="card-tag">NUEVO</span>
+            <div class="bag-shape"><span>N</span></div>
+            <p>Primera colección</p>
+            <strong>$—</strong>
+          </div>
+          <div class="floating-chip chip-sale">Primera venta ✓</div>
+          <div class="floating-chip chip-heart">♡</div>
+        </div>
+      </section>
+
+      <section class="workspace" id="plan">
+        <div class="section-intro">
+          <span class="section-number">01 — 05</span>
+          <h2>Tu ruta de validación</h2>
+          <p>Completa cada paso. Todo se guarda automáticamente en este dispositivo.</p>
+        </div>
+
+        <div class="progress-panel">
+          <div class="progress-heading">
+            <div><span>PROGRESO</span><strong id="progressLabel">0 de 5 pasos</strong></div>
+            <b id="progressPercent">0%</b>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <p id="nextStepText">Empieza definiendo a quién quieres ayudar.</p>
+        </div>
+
+        <div class="step-layout">
+          <nav class="step-nav" aria-label="Pasos del plan">
+            <button class="step-tab active" data-step="customer" type="button"><span>01</span><div><strong>Cliente ideal</strong><small>¿Para quién es?</small></div><i>→</i></button>
+            <button class="step-tab" data-step="offer" type="button"><span>02</span><div><strong>Oferta mínima</strong><small>¿Qué vas a vender?</small></div><i>→</i></button>
+            <button class="step-tab" data-step="prospects" type="button"><span>03</span><div><strong>Prospectos</strong><small>¿A quién contactar?</small></div><i>→</i></button>
+            <button class="step-tab" data-step="test" type="button"><span>04</span><div><strong>Publicar prueba</strong><small>Sal al mercado</small></div><i>→</i></button>
+            <button class="step-tab" data-step="results" type="button"><span>05</span><div><strong>Medir respuestas</strong><small>Aprende y mejora</small></div><i>→</i></button>
+          </nav>
+
+          <div class="editor-card">
+            <form class="step-panel active" data-panel="customer">
+              <div class="panel-heading"><span class="panel-icon">◎</span><div><p>PASO 01</p><h3>Define tu cliente ideal</h3></div></div>
+              <p class="panel-help">Piensa en una persona concreta, no en “todo el mundo”.</p>
+              <label>¿Quién es?<textarea name="customerWho" rows="3" placeholder="Ej. Profesionales creativas de 25–35 años..."></textarea></label>
+              <label>¿Qué problema quiere resolver?<textarea name="customerProblem" rows="3" placeholder="Ej. Quieren vestir con personalidad sin perder tiempo..."></textarea></label>
+              <div class="two-columns">
+                <label>¿Dónde la encuentras?<input name="customerChannel" type="text" placeholder="Instagram, TikTok..."></label>
+                <label>¿Qué valora más?<input name="customerValue" type="text" placeholder="Diseño, rapidez..."></label>
+              </div>
+              <button class="complete-button" data-complete="customer" type="button">Guardar y continuar <span>→</span></button>
+            </form>
+
+            <form class="step-panel" data-panel="offer">
+              <div class="panel-heading"><span class="panel-icon">◇</span><div><p>PASO 02</p><h3>Escribe tu oferta mínima</h3></div></div>
+              <p class="panel-help">Una oferta simple que puedas entregar y probar esta semana.</p>
+              <label>Nombre del producto<input name="offerName" type="text" placeholder="Ej. Bolso Nómada Mini"></label>
+              <label>Promesa principal<textarea name="offerPromise" rows="3" placeholder="Ayudo a [cliente] a conseguir [resultado] sin [fricción]..."></textarea></label>
+              <div class="two-columns">
+                <label>Precio inicial<input name="offerPrice" type="text" inputmode="decimal" placeholder="$49"></label>
+                <label>Unidades disponibles<input name="offerUnits" type="number" min="1" placeholder="10"></label>
+              </div>
+              <button class="complete-button" data-complete="offer" type="button">Guardar y continuar <span>→</span></button>
+            </form>
+
+            <form class="step-panel" data-panel="prospects">
+              <div class="panel-heading"><span class="panel-icon">＋</span><div><p>PASO 03</p><h3>Crea tu lista de prospectos</h3></div></div>
+              <p class="panel-help">Añade personas reales que encajen con tu cliente ideal.</p>
+              <div class="prospect-input">
+                <input id="prospectName" type="text" placeholder="Nombre o @usuario">
+                <select id="prospectChannel" aria-label="Canal"><option>Instagram</option><option>TikTok</option><option>WhatsApp</option><option>Email</option><option>Otro</option></select>
+                <button id="addProspectBtn" type="button" aria-label="Añadir prospecto">+</button>
+              </div>
+              <div class="prospect-list" id="prospectList"></div>
+              <button class="complete-button" data-complete="prospects" type="button">Guardar lista y continuar <span>→</span></button>
+            </form>
+
+            <form class="step-panel" data-panel="test">
+              <div class="panel-heading"><span class="panel-icon">↗</span><div><p>PASO 04</p><h3>Publica una prueba</h3></div></div>
+              <p class="panel-help">No busques perfección. Publica una invitación clara y mide interés real.</p>
+              <label>Canal de publicación<select name="testChannel"><option>Instagram</option><option>TikTok</option><option>WhatsApp</option><option>Facebook</option><option>Email</option></select></label>
+              <label>Mensaje de prueba<textarea name="testCopy" id="testCopy" rows="6" placeholder="Estoy creando [producto] para [cliente]. ¿Te interesaría probarlo?"></textarea></label>
+              <button class="secondary-button" id="generateCopyBtn" type="button">Generar desde mi oferta <span>✦</span></button>
+              <label>Enlace de la publicación<input name="testUrl" type="url" placeholder="https://..."></label>
+              <button class="complete-button" data-complete="test" type="button">Marcar como publicado <span>→</span></button>
+            </form>
+
+            <form class="step-panel" data-panel="results">
+              <div class="panel-heading"><span class="panel-icon">↗</span><div><p>PASO 05</p><h3>Mide las respuestas</h3></div></div>
+              <p class="panel-help">Los datos pequeños también cuentan. Registra lo que pasó.</p>
+              <div class="metric-grid">
+                <label><span>Vistas</span><input name="views" type="number" min="0" value="0"></label>
+                <label><span>Respuestas</span><input name="replies" type="number" min="0" value="0"></label>
+                <label><span>Interesados</span><input name="interested" type="number" min="0" value="0"></label>
+                <label><span>Ventas</span><input name="sales" type="number" min="0" value="0"></label>
+              </div>
+              <div class="insight-card" id="insightCard"><span>✦</span><p>Completa tus métricas para obtener una lectura rápida de la prueba.</p></div>
+              <label>¿Qué aprendiste?<textarea name="learning" rows="3" placeholder="Ej. El mensaje gustó, pero el precio generó dudas..."></textarea></label>
+              <button class="complete-button" data-complete="results" type="button">Cerrar experimento <span>✓</span></button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-section" id="resumen">
+        <div class="summary-copy">
+          <span class="section-number">TU NEGOCIO, EN UNA PÁGINA</span>
+          <h2>Todo lo importante.<br><em>Nada de relleno.</em></h2>
+          <p>Tu hoja de ruta se construye mientras avanzas. Revísala, compártela o vuelve a mejorar cualquier paso.</p>
+          <button class="dark-button" id="copySummaryBtn" type="button">Copiar resumen <span>↗</span></button>
+        </div>
+        <div class="summary-paper" id="summaryPaper">
+          <div class="paper-header"><span>NÓMADA / PLAN 01</span><b id="paperDate"></b></div>
+          <h3 id="summaryTitle">Mi primera tienda</h3>
+          <div class="summary-row"><span>01</span><div><small>CLIENTE IDEAL</small><p id="summaryCustomer">Aún por definir</p></div></div>
+          <div class="summary-row"><span>02</span><div><small>OFERTA</small><p id="summaryOffer">Aún por definir</p></div></div>
+          <div class="summary-row"><span>03</span><div><small>PROSPECTOS</small><p id="summaryProspects">0 personas en tu lista</p></div></div>
+          <div class="summary-row"><span>04</span><div><small>PRUEBA</small><p id="summaryTest">Pendiente de publicar</p></div></div>
+          <div class="paper-result"><span>RESULTADO</span><strong id="summaryResult">—</strong><small id="summaryResultLabel">ventas registradas</small></div>
+        </div>
       </section>
     </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#inicio"><span class="brand-mark">N</span><span>NÓMADA</span></a>
+      <p>Empieza pequeño. Aprende rápido. Vende mejor.</p>
+      <span>Tu progreso vive en este dispositivo.</span>
+    </footer>
   </div>
 
-  <nav class="bottom-nav" aria-label="Navegación principal">
-    <button data-target="inicio" type="button">Inicio</button>
-    <button data-target="idea" type="button">Idea</button>
-    <button data-target="plan" type="button">Plan</button>
-    <button data-target="tools" type="button">Tools</button>
-    <button data-target="progreso" type="button">Progreso</button>
+  <nav class="mobile-nav" aria-label="Navegación principal">
+    <a href="#inicio"><span>⌂</span>Inicio</a>
+    <a href="#plan"><span>✓</span>Mi plan</a>
+    <a href="#resumen"><span>▤</span>Resumen</a>
   </nav>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,77 +1,41 @@
-# ATELIER — Powered by NEXO
+# Nómada — Negocio Tienda Online Automatizada
 
-ATELIER es una PWA móvil minimalista para convertir ideas desordenadas en proyectos claros, tareas accionables y una próxima acción concreta. Está pensada para iPhone, GitHub Pages y uso inmediato sin instalación pesada.
+Nómada es una herramienta web móvil y minimalista para pasar de una idea de tienda online a una primera prueba de mercado. Guía al usuario por cinco pasos concretos y guarda automáticamente su progreso en el navegador.
 
-## Qué es ATELIER
+## Funciones
 
-ATELIER es la interfaz: una experiencia limpia, estilo Apple, donde capturas una idea, generas un plan, revisas herramientas, tomas notas rápidas y mides progreso.
+1. **Definir cliente ideal**: perfil, problema, canal y valor principal.
+2. **Escribir oferta mínima**: producto, promesa, precio y unidades.
+3. **Crear lista de prospectos**: contactos y canal de contacto.
+4. **Publicar una prueba**: canal, mensaje generado desde la oferta y enlace.
+5. **Medir respuestas**: vistas, respuestas, interesados, ventas y aprendizaje.
 
-## Qué es NEXO
+La aplicación también incluye:
 
-NEXO es el motor local que ordena la idea. En esta versión no usa APIs ni backend: clasifica por palabras clave, genera objetivo, tareas, herramientas, blueprint y prompt técnico usando JavaScript vanilla.
+- Progreso persistente por pasos.
+- Generador local de mensaje de prueba.
+- Lectura automática de métricas.
+- Resumen de negocio listo para copiar.
+- Diseño responsive mobile-first.
+- Persistencia local sin cuenta, backend ni dependencias.
 
-## Cómo usar la app
+## Uso local
 
-1. Abre `index.html` en el navegador o publícalo en GitHub Pages.
-2. Escribe una idea en la sección **Capturar Idea**.
-3. Pulsa **Capturar idea** y luego **Generar plan**.
-4. Marca tareas completadas en **Plan** o **Progreso**.
-5. Añade herramientas y notas rápidas si lo necesitas.
-6. Copia, descarga o exporta el prompt para Codex desde la sección **Plan**.
+No requiere instalación ni proceso de build. Abre `index.html` directamente o sirve la carpeta:
 
-## Funciones actuales
+```bash
+python3 -m http.server 4173
+```
 
-- Captura y validación de ideas.
-- Análisis local por palabras clave.
-- Categorías: IA, Negocio, Música, Construcción, Finanzas, Salud, Personal y General.
-- Generación de título, resumen, objetivo, próxima acción, tareas, dificultad y tiempo estimado.
-- Herramientas sugeridas según categoría.
-- Tareas con checkboxes persistentes.
-- Barra y contador de progreso.
-- Historial local de hasta 10 planes.
-- Carga y borrado individual de planes guardados.
-- Notas rápidas por plan.
-- Herramientas personalizadas.
-- Copia al portapapeles.
-- Descarga del plan en `.txt`.
-- Blueprint de herramienta.
-- Prompt técnico para Codex.
-- Persistencia con `localStorage`.
-- Compatible con GitHub Pages mediante `.nojekyll`.
+Después visita `http://localhost:4173`.
 
-## Limitaciones
+## Tecnología
 
-- No incluye backend.
-- No usa APIs externas.
-- No hay login ni sincronización entre dispositivos.
-- El análisis es heurístico y local; no es IA real todavía.
-- Los datos viven en el `localStorage` del navegador actual.
+- HTML semántico.
+- CSS responsive.
+- JavaScript vanilla.
+- `localStorage` para persistencia.
 
-## Próximos pasos futuros
+## Privacidad
 
-Estos puntos están planeados, pero no se implementan todavía:
-
-- Voz con Whisper.
-- IA real con OpenAI/Ollama.
-- Automatizaciones con n8n.
-- Login.
-- Supabase.
-- App nativa.
-- Sincronización entre dispositivos.
-
-## Cómo publicarlo en GitHub Pages
-
-1. Sube estos archivos a la rama principal del repositorio:
-   - `index.html`
-   - `styles.css`
-   - `app.js`
-   - `README.md`
-   - `.nojekyll`
-2. En GitHub, ve a **Settings → Pages**.
-3. En **Build and deployment**, selecciona **Deploy from a branch**.
-4. Elige la rama `main` y la carpeta `/root`.
-5. Guarda los cambios y abre la URL que GitHub Pages genere.
-
-## Desarrollo local
-
-No hay build system ni dependencias obligatorias. Puedes abrir `index.html` directamente o servir la carpeta con cualquier servidor estático.
+Todos los datos se guardan únicamente en el navegador actual. Reiniciar el proyecto desde el botón superior elimina la información almacenada.
