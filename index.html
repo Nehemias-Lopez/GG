@@ -1,103 +1,103 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GhostGrid MVP</title>
-    <link rel="stylesheet" href="src/style.css" />
-  </head>
-  <body>
-    <div class="app-shell">
-      <header class="topbar">
-        <div>
-          <p class="eyebrow">GhostGrid MVP</p>
-          <h1>Ambient Sensor Dashboard</h1>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ATELIER">
+  <title>ATELIER — Powered by NEXO</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero section-card" id="inicio">
+      <p class="eyebrow">Powered by NEXO</p>
+      <h1>ATELIER</h1>
+      <p class="hero-copy">Convierte ideas desordenadas en proyectos claros, tareas y próximas acciones.</p>
+      <div class="hero-actions">
+        <button class="primary-btn" id="newIdeaBtn" type="button">Nueva idea</button>
+        <button class="secondary-btn" id="viewLastPlanBtn" type="button">Ver último plan</button>
+        <button class="secondary-btn" id="homeBlueprintBtn" type="button">Crear blueprint</button>
+      </div>
+      <p class="status-pill" id="captureStatus">Todavía no hay idea capturada.</p>
+    </header>
+
+    <main>
+      <section class="section-card" id="idea">
+        <div class="section-heading">
+          <p class="eyebrow">Capturar Idea</p>
+          <h2>Vacía la mente. NEXO la ordena.</h2>
         </div>
-        <button id="start-button" class="primary-button">Enable Microphone</button>
-      </header>
+        <textarea id="ideaInput" rows="7" placeholder="Ej: Quiero una app para organizar mis beats y saber cuál terminar primero..."></textarea>
+        <div class="button-grid">
+          <button class="primary-btn" id="captureIdeaBtn" type="button">Capturar idea</button>
+          <button class="primary-btn" id="generatePlanBtn" type="button" disabled>Generar plan</button>
+          <button class="secondary-btn" id="ideaBlueprintBtn" type="button">Crear blueprint</button>
+          <button class="danger-btn" id="clearIdeaBtn" type="button">Limpiar</button>
+        </div>
+      </section>
 
-      <main class="dashboard-grid">
-        <section class="panel hero-panel">
-          <div class="panel-header">
-            <div>
-              <p class="panel-label">Live Scanner</p>
-              <h2>Central Grid</h2>
-            </div>
-            <span id="permission-badge" class="badge muted">Awaiting Access</span>
+      <section class="section-card" id="plan">
+        <div class="section-heading">
+          <p class="eyebrow">Plan</p>
+          <h2>Tu proyecto claro</h2>
+        </div>
+        <div id="planContent" class="empty-state">Crea un plan para ver tu próxima acción.</div>
+        <div class="button-grid">
+          <button class="secondary-btn" id="copyPlanBtn" type="button">Copiar plan</button>
+          <button class="secondary-btn" id="downloadPlanBtn" type="button">Descargar plan</button>
+          <button class="secondary-btn" id="exportPromptBtn" type="button">Exportar prompt para Codex</button>
+          <button class="danger-btn" id="resetPlanBtn" type="button">Reiniciar</button>
+        </div>
+        <div id="promptOutput" class="prompt-output" hidden></div>
+      </section>
+
+      <section class="section-card" id="tools">
+        <div class="section-heading">
+          <p class="eyebrow">Herramientas</p>
+          <h2>Apoya la ejecución</h2>
+        </div>
+        <div class="input-row">
+          <input id="toolInput" type="text" placeholder="Nueva herramienta">
+          <button class="primary-btn" id="addToolBtn" type="button">Añadir herramienta</button>
+        </div>
+        <div id="toolsList" class="chip-list empty-state">Crea un plan para ver herramientas.</div>
+        <label class="note-label" for="quickNoteInput">Nota rápida</label>
+        <textarea id="quickNoteInput" rows="4" placeholder="Guarda una nota relacionada al plan..."></textarea>
+        <button class="secondary-btn full" id="saveNoteBtn" type="button">Guardar nota</button>
+        <div id="notesList" class="notes-list"></div>
+        <div id="blueprintOutput" class="blueprint-output" hidden></div>
+      </section>
+
+      <section class="section-card" id="progreso">
+        <div class="section-heading">
+          <p class="eyebrow">Progreso</p>
+          <h2>Avance real</h2>
+        </div>
+        <div class="progress-card">
+          <div class="progress-meta">
+            <strong id="progressCount">0 de 0 tareas completadas</strong>
+            <span id="progressPercent">0% de avance</span>
           </div>
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        </div>
+        <div id="progressTasks" class="task-list empty-state">Crea un plan para ver tareas.</div>
+        <h3>Historial</h3>
+        <div id="historyList" class="history-list empty-state">Tu historial aparecerá aquí cuando guardes planes.</div>
+      </section>
+    </main>
+  </div>
 
-          <div class="radar-stage">
-            <canvas id="grid-canvas" width="560" height="560" aria-label="GhostGrid radar visualization"></canvas>
-            <div class="radar-overlay">
-              <div>
-                <p>Signal</p>
-                <strong id="signal-readout">0%</strong>
-              </div>
-              <div>
-                <p>Detection</p>
-                <strong id="detection-readout">Idle</strong>
-              </div>
-            </div>
-          </div>
-        </section>
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button data-target="inicio" type="button">Inicio</button>
+    <button data-target="idea" type="button">Idea</button>
+    <button data-target="plan" type="button">Plan</button>
+    <button data-target="tools" type="button">Tools</button>
+    <button data-target="progreso" type="button">Progreso</button>
+  </nav>
 
-        <section class="panel status-panel">
-          <div class="panel-header">
-            <div>
-              <p class="panel-label">System Overview</p>
-              <h2>Status Panel</h2>
-            </div>
-          </div>
-
-          <div class="status-list">
-            <article class="status-card">
-              <span>Environment</span>
-              <strong id="environment-value">Silent Room</strong>
-            </article>
-            <article class="status-card">
-              <span>Signal Strength</span>
-              <strong id="signal-strength-value">0%</strong>
-            </article>
-            <article class="status-card">
-              <span>Activity Level</span>
-              <strong id="activity-level-value">Calm</strong>
-            </article>
-            <article class="status-card">
-              <span>Detection State</span>
-              <strong id="detection-state-value">Standby</strong>
-            </article>
-          </div>
-
-          <div class="meter-block">
-            <div class="meter-meta">
-              <span>Audio Threshold</span>
-              <strong id="threshold-value">35%</strong>
-            </div>
-            <div class="meter-track">
-              <div id="meter-fill" class="meter-fill"></div>
-            </div>
-            <p class="helper-text">
-              The MVP is ready for future sensor modules such as vibration, heart rate, fall detection, and temperature.
-            </p>
-          </div>
-        </section>
-
-        <section class="panel log-panel">
-          <div class="panel-header">
-            <div>
-              <p class="panel-label">Detection Timeline</p>
-              <h2>Event Log</h2>
-            </div>
-            <button id="clear-log-button" class="ghost-button">Clear Log</button>
-          </div>
-
-          <ul id="event-log" class="event-log">
-            <li class="event-log__empty">No detections yet. Enable the microphone and make some noise.</li>
-          </ul>
-        </section>
-      </main>
-    </div>
-
-    <script type="module" src="src/main.js"></script>
-  </body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
 </html>
